@@ -6,89 +6,117 @@
         {
           "date": "2026-12-05",
           "name": "Shaler Area Junior High Titan Duals",
-          "bracketUrl": "https://go.flo.zone/NnyZYpo2",
-          "location": "Shaler Area HS"
+          "location": "Shaler Area HS",
+          "bracketUrl": "https://go.flo.zone/NnyZYpo2"
         },
         {
           "date": "2026-12-06",
           "name": "MSWA Future Champions #1",
-          "location": "Easton HS, MD"
+          "location": "Easton HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/4ddd22d5-ebb8-477a-acdf-e5a0c20a21e9/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/4ddd22d5-ebb8-477a-acdf-e5a0c20a21e9/registration/register/create_registration"
         },
         {
           "date": "2026-12-13",
           "name": "MSWA Future Champions #2",
-          "location": "Chesapeake HS (Baltimore County), MD"
+          "location": "Chesapeake HS (Baltimore County), MD",
+          "bracketUrl": "https://www.usabracketing.com/events/102be944-d4ec-4bd6-a301-78ee0fc04d3d/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/102be944-d4ec-4bd6-a301-78ee0fc04d3d/registration/register/create_registration"
         },
         {
           "date": "2026-12-19",
           "name": "Pine-Richland Girls Ram Slam",
-          "bracketUrl": "https://go.flo.zone/3l4mUMiR",
-          "location": "Pine-Richland HS"
+          "location": "Pine-Richland HS",
+          "bracketUrl": "https://go.flo.zone/3l4mUMiR"
         },
         {
           "date": "2026-12-20",
           "name": "MSWA Future Champions #3",
-          "location": "Poolesville HS, MD"
+          "location": "Poolesville HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/da2fcab9-7908-4721-9208-860e7b8e4784/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/da2fcab9-7908-4721-9208-860e7b8e4784/registration/register/create_registration"
         },
         {
           "date": "2026-12-20",
           "name": "MSWA First Ever Girls-only Tournament",
-          "location": "McDaniel College, MD"
+          "location": "McDaniel College, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/26616977-3674-4619-b241-91d89e3b589e/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/26616977-3674-4619-b241-91d89e3b589e/registration/register/create_registration"
         },
         {
           "date": "2026-12-27",
           "name": "MSWA Future Champions #4",
-          "location": "Queen Anne's County HS, MD"
+          "location": "Queen Anne's County HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/28c04051-0584-4cce-83b1-39dd7e275d20/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/28c04051-0584-4cce-83b1-39dd7e275d20/registration/register/create_registration"
         },
         {
           "date": "2027-01-02",
           "name": "Ed Driscoll MAC Tournament",
-          "bracketUrl": "https://go.flo.zone/Gd9sG3iI",
-          "location": "Moon Area HS"
+          "location": "Moon Area HS",
+          "bracketUrl": "https://go.flo.zone/Gd9sG3iI"
         },
         {
           "date": "2027-01-02",
           "name": "MSWA Future Champions #5",
-          "location": "Huntingtown HS, MD"
+          "location": "Huntingtown HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/cdfdaac3-7b97-458a-b30c-7edb76066330/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/cdfdaac3-7b97-458a-b30c-7edb76066330/registration/register/create_registration"
         },
         {
           "date": "2027-01-08",
           "name": "ACC JH Tournament",
-          "bracketUrl": "https://go.flo.zone/mbNSJKmq",
-          "location": "Shaler Area HS"
+          "location": "Shaler Area HS",
+          "bracketUrl": "https://go.flo.zone/mbNSJKmq"
         },
         {
           "date": "2027-01-09",
           "name": "ACC JH Tournament",
-          "bracketUrl": "https://go.flo.zone/mbNSJKmq",
-          "location": "Shaler Area HS"
+          "location": "Shaler Area HS",
+          "bracketUrl": "https://go.flo.zone/mbNSJKmq"
         },
         {
           "date": "2027-01-09",
           "name": "MSWA Future Champions #6",
-          "location": "South Carroll HS, MD"
+          "location": "South Carroll HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/cdfdaac3-7b97-458a-b30c-7edb76066330/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/9b0d719b-a548-45aa-b9c5-b0a761a6a2d2/registration/register/create_registration"
         },
         {
           "date": "2027-01-10",
           "name": "Kurt J Nellis Memorial Tournament",
           "location": "Shaler Area HS",
+          "bracketUrl": "https://go.flo.zone/8JczqUPk",
           "registerUrl": "https://www.matside.org/t/2027-kurt-j-nellis/"
+        },
+        {
+          "date": "2027-01-15",
+          "name": "Iron Horse Duals",
+          "location": "C. Milton Wright HS, MD"
+        },
+        {
+          "date": "2027-01-16",
+          "name": "Iron Horse Duals",
+          "location": "C. Milton Wright HS, MD"
         },
         {
           "date": "2027-01-16",
           "name": "Sharpsville Girl's Tournament",
-          "bracketUrl": "https://go.flo.zone/II84kcyY",
-          "location": "Sharpsville HS / MS"
+          "location": "Sharpsville HS / MS",
+          "bracketUrl": "https://go.flo.zone/II84kcyY"
         },
         {
           "date": "2027-01-17",
           "name": "MSWA Future Champions #7",
-          "location": "C. Milton Wright HS, MD"
+          "location": "C. Milton Wright HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/433df9b3-86bb-4164-9ab8-be53bb14c718/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/433df9b3-86bb-4164-9ab8-be53bb14c718/registration/register/create_registration"
         },
         {
           "date": "2027-01-17",
           "name": "Mason Dixon Duals",
-          "location": "McDonogh School, MD"
+          "location": "McDonogh School, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/c1118365-a626-4370-902a-455def148cfe/?role=public"
         },
         {
           "date": "2027-01-22",
@@ -103,34 +131,42 @@
         {
           "date": "2027-01-24",
           "name": "MSWA Future Champions #8",
-          "location": "Mount Saint Joseph HS, MD"
+          "location": "Mount Saint Joseph HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/433df9b3-86bb-4164-9ab8-be53bb14c718/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/b6711390-553e-4f9f-8526-82227a961ee4/registration/register/create_registration"
         },
         {
           "date": "2027-01-30",
           "name": "Pine-Richland Ram Slam Youth Tournament",
-          "bracketUrl": "https://go.flo.zone/XyQ35oIa",
           "location": "Pine-Richland HS",
+          "bracketUrl": "https://go.flo.zone/XyQ35oIa",
           "registerUrl": "https://www.matside.org/t/2027-ram-slam/"
         },
         {
           "date": "2027-01-31",
           "name": "MSWA Future Champions #9",
-          "location": "Howard HS, MD"
+          "location": "Howard HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/22fb99dd-60f8-436e-8c0c-7e1284199bd4/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/22fb99dd-60f8-436e-8c0c-7e1284199bd4/registration/register/create_registration"
         },
         {
           "date": "2027-02-06",
           "name": "MSWA Future Champions #10",
-          "location": "Kent Island HS, MD"
+          "location": "Kent Island HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/cb0f9f9c-19c2-4a29-ab61-a493c526d34b/?role=public",
+          "registerUrl": "https://www.usabracketing.com/events/cb0f9f9c-19c2-4a29-ab61-a493c526d34b/registration/register/create_registration"
         },
         {
           "date": "2027-02-20",
           "name": "MSWA Future Champions Championship (Day 1)",
-          "location": "Howard HS, MD"
+          "location": "Howard HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/f014b370-5b31-4ace-b05c-41772bf35a89/?role=public"
         },
         {
           "date": "2027-02-21",
           "name": "MSWA Future Champions Championship (Day 2)",
-          "location": "Howard HS, MD"
+          "location": "Howard HS, MD",
+          "bracketUrl": "https://www.usabracketing.com/events/f014b370-5b31-4ace-b05c-41772bf35a89/?role=public"
         },
         {
           "date": "TBD",
