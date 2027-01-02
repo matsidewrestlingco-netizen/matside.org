@@ -2171,83 +2171,98 @@ document.getElementById("btn-load").addEventListener("change", function (e) {
 // ============================================================
 // FloArena Live Feed
 // ============================================================
+// FloArena (arena.flowrestling.org, GUID-based events) was retired when
+// Flo folded it into flowrestling.org directly (the Sept-Nov 2026
+// Flo/Trackwrestling platform unification). Events now live at
+// flowrestling.org/events/{numeric-id}-{slug} and results come from
+// api.flowrestling.org's Event Hub API, which has no single "total
+// completed bouts" field — it returns one ROUND at a time (e.g. "Champ.
+// Round 1"), so we sum result-card counts across every round ourselves.
+// That API's CORS headers reflect any Origin, so no proxy is needed.
 const floArena = {
   active: false,
-  guid: null,
-  proxyBase: null,
+  eventId: null,
   intervalId: null,
-  seenIds: new Set(),
   totalCompleted: 0,
   lastPollTime: null,
   lastError: null,
-  lastDebugInfo: null, // summary of last raw response for display
+  lastDebugInfo: null, // summary of last poll for display
 };
 
-// Walk common response shapes to find the array of bouts.
-// Tries root array, then single-level keys, then two-level nesting.
-function extractBoutsFromResponse(json) {
-  if (Array.isArray(json)) return { bouts: json, path: "root[]" };
+const FLOARENA_API_BASE = "https://api.flowrestling.org/api/experiences/web/event-hub";
 
-  const keys = ["response", "data", "bouts", "results", "matches", "items", "records"];
-
-  for (const k of keys) {
-    if (Array.isArray(json[k])) return { bouts: json[k], path: k };
-  }
-
-  for (const outer of keys) {
-    const val = json[outer];
-    if (val && typeof val === "object" && !Array.isArray(val)) {
-      for (const inner of keys) {
-        if (Array.isArray(val[inner])) return { bouts: val[inner], path: `${outer}.${inner}` };
-      }
-    }
-  }
-
-  return { bouts: [], path: null };
-}
-
-// Extract the best available unique ID from a bout object.
-function extractBoutId(bout) {
-  return String(
-    bout.guid ?? bout.boutNumber ?? bout.id ?? bout.boutId ??
-    bout.matchId ?? bout.matchNumber ?? bout.match_id ?? bout.bout_id ?? ""
-  );
-}
-
-function extractFloArenaGuid(input) {
+function extractFloArenaEventId(input) {
   const s = input.trim();
-  // Accept full URL: https://arena.flowrestling.org/event/{guid}[/...]
-  const match = s.match(/event\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);
+  // Accept full URL: https://www.flowrestling.org/events/{id}[-slug][/...]
+  const match = s.match(/events\/(\d+)/i);
   if (match) return match[1];
-  // Accept bare GUID
-  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s)) return s;
+  // Accept a bare numeric event ID
+  if (/^\d+$/.test(s)) return s;
   return null;
+}
+
+// Fetch one round's (or the default round's, if facetsJson is null)
+// results partial for an event. Throws on any non-200 (HTTP or Flo's own
+// httpStatus field inside a 200 envelope).
+async function fetchFloArenaRound(eventId, facetsJson) {
+  const params = new URLSearchParams({
+    version: "1.33.2",
+    tz: "UTC",
+    isEventHubLayoutEnabled: "true",
+    site_id: "2",
+  });
+  if (facetsJson) params.set("facets", facetsJson);
+  const url = `${FLOARENA_API_BASE}/${eventId}/results/partial?${params.toString()}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const json = await res.json();
+  if (json.httpStatus && json.httpStatus !== 200) {
+    throw new Error(`FloWrestling API ${json.httpStatus}`);
+  }
+  return json.data;
+}
+
+function countFloArenaResultCards(content) {
+  if (!content || !Array.isArray(content.items)) return 0;
+  return content.items.filter((it) => it.type === "card:wrestling-result").length;
 }
 
 async function floArenaPoll() {
   if (!floArena.active) return;
-  const url = `${floArena.proxyBase}/event/${floArena.guid}/recent-results`;
   try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
+    // 1. Default (unfiltered) request: gives us a result count for
+    //    whichever round Flo currently defaults to, AND the full list
+    //    of rounds that exist for this event so far (new rounds appear
+    //    as the bracket progresses, so re-read this list every poll).
+    const base = await fetchFloArenaRound(floArena.eventId, null);
+    const roundFilter = base.filters?.filters?.find((f) => f.id === "filter-roundName");
+    const roundOptions = roundFilter?.options ?? [];
+    const selectedTitle = roundOptions.find((o) => o.isSelected)?.title;
 
-    // The API is a sliding window of the ~20 most recent bouts.
-    // pager.totalCount is the authoritative count of ALL completed bouts.
-    const pager =
-      json?.response?.pager ??
-      json?.pager ??
-      json?.data?.pager ??
-      null;
-    const totalCount = pager?.totalCount ?? null;
+    let total = countFloArenaResultCards(base.content);
 
-    floArena.lastDebugInfo =
-      `pager.totalCount: ${totalCount} | recent window: ${json?.response?.bouts?.length ?? "?"}`;
-    console.log("[FloArena] raw response:", json);
+    // 2. Every OTHER round, fetched in parallel and summed in too — a
+    //    live event has bouts completing across several rounds at once
+    //    (different mats at different bracket depths), not just the one
+    //    round the default view happens to show.
+    const others = roundOptions.filter((o) => o.title !== selectedTitle);
+    const otherResults = await Promise.all(
+      others.map((o) =>
+        fetchFloArenaRound(floArena.eventId, o.facets).catch((err) => {
+          console.error(`[FloArena] round "${o.title}" poll failed:`, err);
+          return null;
+        })
+      )
+    );
+    for (const data of otherResults) {
+      if (data) total += countFloArenaResultCards(data.content);
+    }
+
+    floArena.lastDebugInfo = `rounds polled: ${roundOptions.length} | total bouts: ${total}`;
     console.log("[FloArena] debug:", floArena.lastDebugInfo);
 
-    if (totalCount !== null && totalCount !== floArena.totalCompleted) {
-      floArena.totalCompleted = totalCount;
+    if (total !== floArena.totalCompleted) {
+      floArena.totalCompleted = total;
       applyFloArenaTotal(floArena.totalCompleted);
     }
 
@@ -2331,30 +2346,22 @@ function renderFloArenaStatus() {
 }
 
 document.getElementById("btn-floarena-connect").addEventListener("click", function () {
-  const proxyInput = document.getElementById("floarena-proxy-url").value.trim().replace(/\/$/, "");
   const eventInput = document.getElementById("floarena-event-input").value;
-  const guid = extractFloArenaGuid(eventInput);
+  const eventId = extractFloArenaEventId(eventInput);
 
-  if (!proxyInput) {
-    alert("Please enter your Cloudflare Worker URL.");
-    return;
-  }
-  if (!guid) {
-    alert("Could not find a valid FloArena event GUID.\nPaste the full event URL or just the GUID.");
+  if (!eventId) {
+    alert("Could not find a valid FloWrestling event ID.\nPaste the full event URL (flowrestling.org/events/12345-...) or just the numeric ID.");
     return;
   }
 
   floArena.active = true;
-  floArena.guid = guid;
-  floArena.proxyBase = proxyInput;
-  floArena.seenIds = new Set();
+  floArena.eventId = eventId;
   floArena.totalCompleted = 0;
   floArena.lastError = null;
   floArena.lastPollTime = null;
 
   document.getElementById("btn-floarena-connect").classList.add("hidden");
   document.getElementById("btn-floarena-disconnect").classList.remove("hidden");
-  document.getElementById("floarena-proxy-url").disabled = true;
   document.getElementById("floarena-event-input").disabled = true;
 
   renderFloArenaStatus();
@@ -2369,7 +2376,6 @@ document.getElementById("btn-floarena-disconnect").addEventListener("click", fun
 
   document.getElementById("btn-floarena-connect").classList.remove("hidden");
   document.getElementById("btn-floarena-disconnect").classList.add("hidden");
-  document.getElementById("floarena-proxy-url").disabled = false;
   document.getElementById("floarena-event-input").disabled = false;
 
   // Unlock hourly inputs for manual editing

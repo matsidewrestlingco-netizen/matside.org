@@ -38,15 +38,11 @@
 
     <section id="floarena-section" class="floarena-section hidden">
       <h2>FloArena Live Feed</h2>
-      <p class="subtitle">Auto-pull completed bout counts from a live FloArena event every 30 seconds.</p>
+      <p class="subtitle">Auto-pull completed bout counts from a live FloWrestling event every 30 seconds.</p>
       <div class="floarena-config">
         <div class="form-group">
-          <label for="floarena-proxy-url">Cloudflare Worker URL</label>
-          <input type="url" id="floarena-proxy-url" placeholder="https://floarena-proxy.yourname.workers.dev">
-        </div>
-        <div class="form-group">
-          <label for="floarena-event-input">FloArena Event URL or GUID</label>
-          <input type="text" id="floarena-event-input" placeholder="https://arena.flowrestling.org/event/...">
+          <label for="floarena-event-input">FloWrestling Event URL or Event ID</label>
+          <input type="text" id="floarena-event-input" placeholder="https://www.flowrestling.org/events/16646684-...">
         </div>
         <div class="floarena-actions">
           <button type="button" id="btn-floarena-connect" class="btn-floarena">Connect</button>
