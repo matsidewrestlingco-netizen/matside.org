@@ -2026,6 +2026,10 @@ function gatherSession() {
     numMats: document.getElementById("num-mats").value,
     level: levelSelect.value,
     boutsPerHour: boutsPerHourInput.value,
+    boutsPerHourOverridden,
+    periodChamp: [periodChamp1, periodChamp2, periodChamp3].map((el) => el.value),
+    periodCons: [periodCons1, periodCons2, periodCons3].map((el) => el.value),
+    periodTurnaround: periodTurnaroundInput.value,
     placing: placingSelect.value,
     numWeights: numWeightsInput.value,
     weights,
@@ -2047,8 +2051,6 @@ function restoreSession(data) {
   document.getElementById("start-time-day2").value = data.startTimeDay2 || "09:00";
   document.getElementById("num-mats").value = data.numMats || "4";
   levelSelect.value = data.level || "hs";
-  boutsPerHourInput.value = data.boutsPerHour || DEFAULTS[data.level || "hs"];
-  defaultHint.textContent = `(default: ${DEFAULTS[levelSelect.value]})`;
   placingSelect.value = data.placing || "top8";
   excludedRounds = new Set(Array.isArray(data.excludedRounds) ? data.excludedRounds : []);
   buildRoundFilterCheckboxes();
@@ -2064,6 +2066,30 @@ function restoreSession(data) {
       wInputs[i].value = data.weights[i].wrestlers || "";
     }
     updateTotalBouts();
+  }
+
+  // Restore period lengths (championship/consolation/turnaround). Saves
+  // made before the period-lengths feature (2026-10-27) — including the
+  // static template files — carry no periodChamp/periodCons/periodTurnaround
+  // fields, so fall back to the level's preset in that case.
+  if (Array.isArray(data.periodChamp) && Array.isArray(data.periodCons) && data.periodTurnaround != null) {
+    [periodChamp1, periodChamp2, periodChamp3].forEach((el, i) => { el.value = data.periodChamp[i] ?? ""; });
+    [periodCons1, periodCons2, periodCons3].forEach((el, i) => { el.value = data.periodCons[i] ?? ""; });
+    periodTurnaroundInput.value = data.periodTurnaround;
+  } else {
+    applyPeriodPreset(levelSelect.value);
+  }
+  periodConfig = buildPeriodConfigFromPresetAndFields();
+
+  // Restore Bouts/Hour/Mat: an explicit manual override wins, otherwise
+  // re-derive from the period lengths + weight data just restored above.
+  boutsPerHourOverridden = !!data.boutsPerHourOverridden;
+  if (boutsPerHourOverridden && data.boutsPerHour) {
+    boutsPerHourInput.value = data.boutsPerHour;
+    defaultHint.textContent = "(manually overridden — edit Level or a period field to re-derive)";
+  } else {
+    boutsPerHourOverridden = false;
+    refreshDerivedBoutsPerHour();
   }
 
   // Restore venue splitter locations
