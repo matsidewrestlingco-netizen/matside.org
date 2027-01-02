@@ -2217,7 +2217,11 @@ async function fetchFloArenaRound(eventId, facetsJson) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const json = await res.json();
   if (json.httpStatus && json.httpStatus !== 200) {
-    throw new Error(`FloWrestling API ${json.httpStatus}`);
+    // Flo's error envelope carries a human-readable message (e.g.
+    // "Results not found for event 12345" when a future event has no
+    // bouts completed yet) — surface that instead of a bare status code.
+    const flomsg = json.sections?.[0]?.text;
+    throw new Error(flomsg || `FloWrestling API ${json.httpStatus}`);
   }
   return json.data;
 }
